@@ -158,6 +158,20 @@
   @media(max-width:900px){.tiers{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:520px){.tiers{grid-template-columns:1fr}}
 
+  /* ---------- COURSE ARC ---------- */
+  .arc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .arc-step{position:relative;border:1px solid var(--panel-line);border-radius:16px;padding:26px 22px 22px;background:var(--panel);overflow:hidden;transition:all .3s}
+  .arc-step:hover{border-color:var(--cyan);transform:translateY(-3px)}
+  .arc-step.hot{border-color:var(--lime);background:linear-gradient(160deg,rgba(198,255,58,.08),var(--panel))}
+  .arc-step .arc-n{position:absolute;top:14px;left:18px;font-family:var(--disp);font-weight:900;font-size:2.4rem;color:var(--panel-line);line-height:1}
+  .arc-step.hot .arc-n{color:rgba(198,255,58,.25)}
+  .arc-step .arc-when{font-family:var(--mono);font-size:.76rem;color:var(--cyan);margin-bottom:8px}
+  .arc-step.hot .arc-when{color:var(--lime)}
+  .arc-step h4{font-family:var(--disp);font-weight:700;font-size:1.15rem;margin-bottom:7px}
+  .arc-step p{color:var(--ink-dim);font-weight:300;font-size:.9rem}
+  @media(max-width:780px){.arc-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.arc-grid{grid-template-columns:1fr}}
+
   /* ---------- KIT ---------- */
   .kit-flex{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:stretch}
   @media(max-width:840px){.kit-flex{grid-template-columns:1fr}}
@@ -274,10 +288,10 @@
     <div class="brand"><span class="dot"></span>Vibe&nbsp;Coding</div>
     <div class="nav-links">
       <a href="#gap">הבידול</a>
-      <a href="#tiers">מסלולי גיל</a>
+      <a href="#tiers">הסדנאות</a>
+      <a href="#arc">מבנה הקורס</a>
       <a href="#kit">הערכה</a>
       <a href="#pricing">מחירים</a>
-      <a href="#road">איך מתחילים</a>
     </div>
     <a href="#contact" class="nav-cta">דברו איתנו ←</a>
   </div>
@@ -296,18 +310,18 @@
   </svg>
 
   <div class="wrap">
-    <span class="tagline reveal"><span class="blip"></span>הסדנה הראשונה בישראל שבה הילדים מתכנתים אייגנט AI אמיתי</span>
+    <span class="tagline reveal"><span class="blip"></span>הסדנאות הראשונות בישראל שבהן הילדים מתכנתים אייגנט AI אמיתי</span>
     <h1 class="reveal">לא עוד רובוט שזז.<br><span class="hl">רובוט שחושב.</span></h1>
-    <p class="lead reveal">סדנאות שבהן תלמידים מכיתה א' ועד י"ב בונים רובוט אמיתי — וכותבים את הקוד שמחבר אותו ל-<b>Claude ו-GPT</b>. אותו רובוט, אותה ערכה, מורכבות שגדלה עם הגיל. מבלוקים פשוטים ועד אייגנט מלא עם מסד נתונים.</p>
+    <p class="lead reveal">סדרת סדנאות נפרדת לכל שכבת גיל — סדנה לכיתות א'–ב', סדנה לכיתות ג'–ד', וכן הלאה. כל סדרה היא <b>12 מפגשים</b>, ובסופה <b>כל ילד מחזיק מוצר משלו שעובד</b> — רובוט אמיתי שמחובר ל-Claude ו-GPT, ולוקח אותו הביתה.</p>
     <div class="hero-cta reveal">
       <a href="#contact" class="btn btn-primary">להזמין סדנת פיילוט</a>
-      <a href="#tiers" class="btn btn-ghost">לראות את מסלולי הגיל</a>
+      <a href="#tiers" class="btn btn-ghost">לראות את הסדנאות לפי גיל</a>
     </div>
 
     <div class="hero-stats">
-      <div class="stat reveal"><div class="num">~₪90</div><div class="lbl">עלות ערכת ליבה לתלמיד — רב־שימושית לכל השנים</div></div>
-      <div class="stat reveal"><div class="num">א׳–י״ב</div><div class="lbl">מסלול אחד שמתקדם עם הילד לאורך כל בית הספר</div></div>
-      <div class="stat reveal"><div class="num">₪0.17</div><div class="lbl">עלות ה-AI לתלמיד לשיעור — כן, זה כל כך זול</div></div>
+      <div class="stat reveal"><div class="num">12</div><div class="lbl">מפגשים בכל סדנה — מהמפגש הראשון ועד מוצר גמור שעובד</div></div>
+      <div class="stat reveal"><div class="num">א׳–י״ב</div><div class="lbl">סדנה מותאמת לכל שכבת גיל — לא תכנית אחת לכולם</div></div>
+      <div class="stat reveal"><div class="num">1 לכל ילד</div><div class="lbl">בסוף כל סדנה — מוצר אישי שעובד ולוקחים הביתה</div></div>
     </div>
   </div>
 </header>
@@ -346,14 +360,31 @@
 <!-- TIERS -->
 <section id="tiers">
   <div class="wrap">
-    <div class="eyebrow reveal">// מסלול אחד, ארבע רמות</div>
-    <h2 class="reveal">אותו רובוט. שכל שגדל עם הילד.</h2>
-    <p class="sec-lead reveal">הקסם הפדגוגי: בן 7 גורר בלוקים כדי שהרובוט "יראה ויספר", בן 17 כותב לולאת אייגנט מלאה עם מסד נתונים. אותה חומרה בדיוק.</p>
+    <div class="eyebrow reveal">// קטלוג הסדנאות</div>
+    <h2 class="reveal">סדנה נפרדת לכל שכבת גיל</h2>
+    <p class="sec-lead reveal">לא תכנית אחת לכולם. כל שכבת גיל מקבלת סדנה משלה — מוצר אחר, רמת קוד אחרת, עומק AI אחר. כל סדנה היא 12 מפגשים שבסופם כל ילד מחזיק מוצר משלו שעובד.</p>
     <div class="tiers">
-      <div class="tier reveal"><div class="bar"></div><div class="grade">א׳–ג׳</div><div class="age">גיל 6–9</div><span class="layer">PictoBlox · בלוקים</span><ul><li>ה-AI כ"אורקל" קסום</li><li>"שאל את ChatGPT והרובוט יענה"</li><li>חיישנים ולדים בסיסיים</li><li>היכרות ראשונה עם חשיבה אלגוריתמית</li></ul></div>
-      <div class="tier reveal"><div class="bar"></div><div class="grade">ד׳–ו׳</div><div class="age">גיל 9–12</div><span class="layer">mBlock · בלוקים+קוד</span><ul><li>אוטומציה מותנית</li><li>בלוקי בקשת HTTP ראשונים</li><li>תבניות פרומפט פשוטות</li><li>לוח מחוונים לחיישנים</li></ul></div>
-      <div class="tier reveal"><div class="bar"></div><div class="grade">ז׳–ט׳</div><div class="age">גיל 12–15</div><span class="layer">MicroPython · API</span><ul><li>קוד אמיתי: urequests.post()</li><li>קריאה ל-LLM דרך proxy</li><li>ניתוח JSON ועיצוב פרומפטים</li><li>רישום ל-SQLite</li></ul></div>
-      <div class="tier reveal"><div class="bar"></div><div class="grade">י׳–י״ב</div><div class="age">גיל 15–18</div><span class="layer">Python · Agent+SQL</span><ul><li>לולאת אייגנט עם שימוש בכלים</li><li>ראייה מולטימודלית (ESP32-CAM)</li><li>ארכיטקטורת SQL מלאה</li><li>רמת פרויקט בגרות</li></ul></div>
+      <div class="tier reveal"><div class="bar"></div><div class="grade">א׳–ב׳</div><div class="age">גיל 6–8 · 12×45 דק'</div><span class="layer">🦉 חיית לילה חכמה</span><ul><li>עיניים שנדלקות בחושך + צליל</li><li>PictoBlox — בלוקים בלבד</li><li>"שאל את ChatGPT" — החיה עונה</li><li>חוטים מחוברים מראש</li></ul></div>
+      <div class="tier reveal"><div class="bar"></div><div class="grade">ג׳–ו׳</div><div class="age">גיל 8–12 · 12×60 דק'</div><span class="layer">🌱 הצמח החכם</span><ul><li>עציץ שמודד אור ולחות</li><li>בלוקים → קוד קל + בלוקי HTTP</li><li>ה-AI נותן עצה יומית בעברית</li><li>חיווט מודרך על מטריצה</li></ul></div>
+      <div class="tier reveal"><div class="bar"></div><div class="grade">ז׳–ט׳</div><div class="age">גיל 12–15 · 12×90 דק'</div><span class="layer">🚗 רכב רובוט קולי</span><ul><li>נשלט בקול דרך מיקרופון</li><li>MicroPython — קוד אמיתי</li><li>קריאה ל-LLM דרך proxy</li><li>רישום ל-SQLite + עיצוב פרומפטים</li></ul></div>
+      <div class="tier reveal"><div class="bar"></div><div class="grade">י׳–י״ב</div><div class="age">גיל 15–18 · 12–16×90 דק'</div><span class="layer">🤖 רובוט חבר עם זיכרון</span><ul><li>מצלמה + קול + זיכרון שיחות</li><li>Python מלא · אייגנט + SQL</li><li>ראייה מולטימודלית (ESP32-CAM)</li><li>רמת פרויקט בגרות 5 יח"ל</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSE ARC -->
+<section id="arc">
+  <div class="wrap">
+    <div class="eyebrow reveal">// מבנה כל סדנה</div>
+    <h2 class="reveal">מהמפגש הראשון ועד מוצר גמור</h2>
+    <p class="sec-lead reveal">אותו שלד פדגוגי חוזר בכל הסדנאות, בכל הגילאים. רק המוצר, רמת הקוד ועומק ה-AI משתנים. במשפט אחד: מראים את החלום → מפרקים לחלקים → בונים יחד → כל אחד הופך אותו לשלו → מציגים בגאווה.</p>
+    <div class="arc-grid">
+      <div class="arc-step reveal"><span class="arc-n">01</span><div class="arc-when">מפגש 1</div><h4>ה"וואו"</h4><p>מראים את המוצר הסופי עובד. הילדים מתאהבים, מדליקים לד ראשון.</p></div>
+      <div class="arc-step reveal"><span class="arc-n">02</span><div class="arc-when">מפגשים 2–3</div><h4>הכרת הרכיבים</h4><p>כל מפגש = חיישן חדש + ניסוי קטן שעובד מיד. הצלחה מהירה.</p></div>
+      <div class="arc-step reveal"><span class="arc-n">03</span><div class="arc-when">מפגשים 4–6</div><h4>בנייה מודרכת</h4><p>בונים יחד את חלקי המוצר, צעד־צעד. "אני עושה, אתם אחריי".</p></div>
+      <div class="arc-step reveal hot"><span class="arc-n">04</span><div class="arc-when">מפגש 7</div><h4>חיבור ה-AI</h4><p>הרגע הקסום — מחברים את האייגנט. הרובוט מתחיל "לחשוב".</p></div>
+      <div class="arc-step reveal"><span class="arc-n">05</span><div class="arc-when">מפגשים 8–10</div><h4>פרויקט עצמאי</h4><p>כל ילד מתאים את המוצר לעצמו — אישיות, פרומפט, תוספת.</p></div>
+      <div class="arc-step reveal"><span class="arc-n">06</span><div class="arc-when">מפגשים 11–12</div><h4>ליטוש + יום שיא</h4><p>תיקון תקלות, גימור, וכל ילד מציג את המוצר שלו להורים.</p></div>
     </div>
   </div>
 </section>
@@ -363,7 +394,7 @@
   <div class="wrap">
     <div class="eyebrow reveal">// ערכת הליבה</div>
     <h2 class="reveal">מינימלי. זול. רב־שימושי.</h2>
-    <p class="sec-lead reveal">לב הערכה הוא לוח ESP32 אחד — עם Wi-Fi ו-Bluetooth מובנים, בדיוק מה שצריך כדי לקרוא ל-AI בענן. אותה ערכה משרתת את התלמיד מכיתה א' ועד י"ב.</p>
+    <p class="sec-lead reveal">לב הערכה הוא לוח ESP32 אחד — עם Wi-Fi ו-Bluetooth מובנים, בדיוק מה שצריך כדי לקרוא ל-AI בענן. אותה ערכת ליבה משרתת את כל הסדנאות בכל הגילאים — מה שמשתנה זה רק המוצר והקוד.</p>
     <div class="kit-flex">
       <div class="kit-card reveal">
         <h3>מה יש בקופסה</h3>
