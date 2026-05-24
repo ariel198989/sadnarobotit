@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vibe Coding · סדנאות AI ורובוטיקה לבתי ספר</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Rubik:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#06070d;
+    --bg-soft:#0c0e1a;
+    --panel:#10131f;
+    --panel-line:#1e2336;
+    --ink:#eef1ff;
+    --ink-dim:#9aa3c7;
+    --ink-faint:#5d6589;
+    --lime:#c6ff3a;
+    --cyan:#36e6ff;
+    --magenta:#ff4d8d;
+    --amber:#ffb33a;
+    --grad: linear-gradient(110deg,var(--cyan),var(--lime));
+    --mono:'JetBrains Mono',monospace;
+    --disp:'Rubik',sans-serif;
+    --body:'Heebo',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.65;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* circuit grid + glow background */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      radial-gradient(circle at 85% 8%, rgba(54,230,255,.13), transparent 42%),
+      radial-gradient(circle at 12% 90%, rgba(198,255,58,.10), transparent 45%),
+      linear-gradient(var(--panel-line) 1px,transparent 1px),
+      linear-gradient(90deg,var(--panel-line) 1px,transparent 1px);
+    background-size:auto,auto,46px 46px,46px 46px;
+    opacity:.5;
+    mask-image:linear-gradient(180deg,#000,#000);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+  }
+  .wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(6,7,13,.72);
+    border-bottom:1px solid var(--panel-line);
+  }
+  .nav-in{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--disp);font-weight:900;font-size:1.15rem;letter-spacing:-.3px}
+  .brand .dot{width:13px;height:13px;border-radius:3px;background:var(--grad);box-shadow:0 0 16px var(--cyan);animation:pulse 2.4s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 26px var(--lime),0 0 6px var(--lime)}}
+  .nav-links{display:flex;gap:26px;font-size:.92rem;color:var(--ink-dim)}
+  .nav-links a{color:inherit;text-decoration:none;transition:color .2s}
+  .nav-links a:hover{color:var(--lime)}
+  .nav-cta{font-family:var(--mono);font-size:.82rem;border:1px solid var(--lime);color:var(--lime);padding:9px 16px;border-radius:8px;text-decoration:none;transition:all .25s;white-space:nowrap}
+  .nav-cta:hover{background:var(--lime);color:#06070d;box-shadow:0 0 22px rgba(198,255,58,.5)}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  /* ---------- HERO ---------- */
+  header{position:relative;padding:90px 0 70px;overflow:hidden}
+  .tagline{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:var(--mono);font-size:.78rem;color:var(--cyan);
+    border:1px solid rgba(54,230,255,.32);border-radius:100px;
+    padding:7px 15px;margin-bottom:30px;
+    background:rgba(54,230,255,.05);
+  }
+  .tagline .blip{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);animation:pulse 1.6s infinite}
+  h1{
+    font-family:var(--disp);font-weight:900;
+    font-size:clamp(2.7rem,7vw,5.4rem);line-height:1.02;letter-spacing:-1.5px;
+    margin-bottom:26px;
+  }
+  h1 .hl{
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+    position:relative;
+  }
+  .lead{font-size:clamp(1.05rem,2.2vw,1.35rem);color:var(--ink-dim);max-width:620px;margin-bottom:38px;font-weight:300}
+  .lead b{color:var(--ink);font-weight:700}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    font-family:var(--disp);font-weight:700;font-size:1rem;text-decoration:none;
+    padding:15px 28px;border-radius:11px;transition:all .25s;display:inline-flex;align-items:center;gap:10px;
+  }
+  .btn-primary{background:var(--grad);color:#06070d;box-shadow:0 8px 30px rgba(54,230,255,.28)}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(198,255,58,.4)}
+  .btn-ghost{border:1px solid var(--panel-line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px;max-width:720px}
+  .stat{border:1px solid var(--panel-line);border-radius:14px;padding:20px 18px;background:linear-gradient(160deg,var(--panel),transparent)}
+  .stat .num{font-family:var(--disp);font-weight:900;font-size:1.9rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+  .stat .lbl{font-size:.82rem;color:var(--ink-faint);margin-top:7px}
+  @media(max-width:600px){.hero-stats{grid-template-columns:1fr;gap:12px}}
+
+  /* floating chip robot */
+  .chip{
+    position:absolute;top:90px;left:-40px;width:min(440px,38vw);opacity:.9;
+    filter:drop-shadow(0 30px 60px rgba(54,230,255,.25));
+    animation:float 7s ease-in-out infinite;
+  }
+  @keyframes float{50%{transform:translateY(-22px)}}
+  @media(max-width:980px){.chip{display:none}}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{position:relative;padding:74px 0}
+  .eyebrow{font-family:var(--mono);font-size:.8rem;color:var(--lime);letter-spacing:1px;margin-bottom:14px}
+  h2{font-family:var(--disp);font-weight:900;font-size:clamp(1.9rem,4.5vw,3rem);letter-spacing:-1px;margin-bottom:18px;line-height:1.08}
+  .sec-lead{color:var(--ink-dim);max-width:640px;font-weight:300;font-size:1.08rem;margin-bottom:46px}
+
+  /* ---------- GAP / DIFFERENTIATOR ---------- */
+  .gap-box{
+    border:1px solid rgba(255,77,141,.3);border-radius:20px;
+    background:linear-gradient(150deg,rgba(255,77,141,.07),transparent 70%);
+    padding:42px 38px;position:relative;overflow:hidden;
+  }
+  .gap-box::before{content:"";position:absolute;top:-50px;left:-50px;width:200px;height:200px;background:radial-gradient(circle,rgba(255,77,141,.25),transparent 70%)}
+  .gap-box h3{font-family:var(--disp);font-weight:900;font-size:1.5rem;margin-bottom:14px}
+  .gap-box p{color:var(--ink-dim);font-weight:300;max-width:760px}
+  .gap-box .mono{font-family:var(--mono);color:var(--cyan);font-size:.92rem}
+
+  /* ---------- COMPETITORS ---------- */
+  .comp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .comp{border:1px solid var(--panel-line);border-radius:13px;padding:18px;background:var(--panel);transition:all .25s}
+  .comp:hover{border-color:var(--ink-faint);transform:translateY(-3px)}
+  .comp .name{font-family:var(--disp);font-weight:700;font-size:1.02rem;margin-bottom:6px}
+  .comp .meta{font-size:.82rem;color:var(--ink-faint);line-height:1.5}
+  .tag-no{display:inline-block;font-family:var(--mono);font-size:.7rem;color:var(--magenta);border:1px solid rgba(255,77,141,.4);border-radius:6px;padding:2px 8px;margin-top:10px}
+  .tag-mid{color:var(--amber);border-color:rgba(255,179,58,.4)}
+
+  /* ---------- TIERS ---------- */
+  .tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .tier{border:1px solid var(--panel-line);border-radius:16px;padding:24px 20px;background:linear-gradient(180deg,var(--panel),var(--bg-soft));position:relative;overflow:hidden;transition:all .3s}
+  .tier:hover{border-color:var(--lime);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+  .tier .grade{font-family:var(--disp);font-weight:900;font-size:1.6rem;letter-spacing:-.5px}
+  .tier .age{font-family:var(--mono);font-size:.76rem;color:var(--ink-faint);margin-bottom:16px}
+  .tier .layer{font-size:.82rem;color:var(--cyan);font-family:var(--mono);margin-bottom:14px;display:block}
+  .tier ul{list-style:none;font-size:.9rem;color:var(--ink-dim)}
+  .tier li{padding:6px 0;border-top:1px dashed var(--panel-line);font-weight:300}
+  .tier .bar{position:absolute;top:0;right:0;height:4px;background:var(--grad)}
+  .tier:nth-child(1) .bar{width:25%}.tier:nth-child(2) .bar{width:50%}
+  .tier:nth-child(3) .bar{width:75%}.tier:nth-child(4) .bar{width:100%}
+  @media(max-width:900px){.tiers{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.tiers{grid-template-columns:1fr}}
+
+  /* ---------- KIT ---------- */
+  .kit-flex{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:stretch}
+  @media(max-width:840px){.kit-flex{grid-template-columns:1fr}}
+  .kit-card{border:1px solid var(--panel-line);border-radius:18px;padding:30px;background:var(--panel)}
+  .kit-card h3{font-family:var(--disp);font-weight:900;font-size:1.3rem;margin-bottom:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+  .chips span{font-family:var(--mono);font-size:.76rem;color:var(--ink-dim);border:1px solid var(--panel-line);border-radius:7px;padding:6px 10px;background:var(--bg-soft)}
+  .price-tag{font-family:var(--disp);font-weight:900;font-size:2.6rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+  .price-sub{font-size:.85rem;color:var(--ink-faint);margin-top:4px}
+  .api-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--panel-line);font-size:.9rem}
+  .api-row .v{font-family:var(--mono);color:var(--lime)}
+
+  /* ---------- PRICING ---------- */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:820px){.plans{grid-template-columns:1fr}}
+  .plan{border:1px solid var(--panel-line);border-radius:18px;padding:30px 26px;background:var(--panel);position:relative;transition:all .3s}
+  .plan:hover{transform:translateY(-5px)}
+  .plan.feat{border-color:var(--lime);background:linear-gradient(180deg,rgba(198,255,58,.06),var(--panel))}
+  .plan.feat::before{content:"הכי מבוקש";position:absolute;top:-12px;right:24px;font-family:var(--mono);font-size:.72rem;background:var(--lime);color:#06070d;padding:4px 12px;border-radius:7px;font-weight:700}
+  .plan .pname{font-family:var(--disp);font-weight:700;font-size:1.15rem;margin-bottom:6px}
+  .plan .pdesc{font-size:.85rem;color:var(--ink-faint);margin-bottom:20px;min-height:38px}
+  .plan .pprice{font-family:var(--disp);font-weight:900;font-size:2.3rem}
+  .plan .pprice small{font-size:.95rem;color:var(--ink-dim);font-weight:400}
+  .plan ul{list-style:none;margin-top:20px;font-size:.9rem;color:var(--ink-dim)}
+  .plan li{padding:8px 0;display:flex;gap:9px;font-weight:300}
+  .plan li::before{content:"▸";color:var(--lime)}
+
+  /* ---------- ROADMAP ---------- */
+  .road{position:relative;padding-right:28px}
+  .road::before{content:"";position:absolute;right:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--cyan),var(--lime),var(--magenta))}
+  .step{position:relative;padding:0 0 30px}
+  .step::before{content:"";position:absolute;right:-28px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--lime);box-shadow:0 0 12px var(--lime)}
+  .step .when{font-family:var(--mono);font-size:.78rem;color:var(--cyan)}
+  .step h4{font-family:var(--disp);font-weight:700;font-size:1.15rem;margin:4px 0 6px}
+  .step p{color:var(--ink-dim);font-weight:300;font-size:.95rem;max-width:680px}
+
+  /* ---------- FINAL CTA ---------- */
+  .final{text-align:center;border:1px solid var(--panel-line);border-radius:26px;padding:64px 30px;background:radial-gradient(circle at 50% 0%,rgba(54,230,255,.1),transparent 60%),var(--panel);position:relative;overflow:hidden}
+  .final h2{margin-bottom:16px}
+  .final p{color:var(--ink-dim);max-width:500px;margin:0 auto 30px;font-weight:300}
+
+  footer{border-top:1px solid var(--panel-line);padding:34px 0;color:var(--ink-faint);font-size:.85rem}
+  .foot-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:center}
+  .foot-in .mono{font-family:var(--mono)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- MOBILE REFINEMENTS ---------- */
+  @media(max-width:680px){
+    .wrap{padding:0 18px}
+    .nav-in{padding:12px 18px}
+    .nav-cta{padding:8px 13px;font-size:.78rem}
+    .brand{font-size:1.05rem}
+
+    header{padding:52px 0 50px}
+    .tagline{font-size:.72rem;margin-bottom:22px;padding:6px 12px;line-height:1.5}
+    h1{font-size:clamp(2.3rem,11vw,3.2rem);letter-spacing:-1px;margin-bottom:20px}
+    .lead{font-size:1.02rem;margin-bottom:30px}
+    .hero-cta{gap:10px}
+    .btn{padding:14px 22px;font-size:.95rem;flex:1;justify-content:center;min-width:0}
+    .hero-stats{margin-top:42px;gap:11px}
+    .stat{padding:18px 16px}
+    .stat .num{font-size:1.65rem}
+
+    section{padding:52px 0}
+    h2{font-size:clamp(1.7rem,7vw,2.1rem)}
+    .sec-lead{font-size:1rem;margin-bottom:34px}
+    .eyebrow{font-size:.74rem}
+
+    .gap-box{padding:30px 22px}
+    .gap-box h3{font-size:1.25rem}
+    .gap-box .mono{font-size:.74rem;word-break:break-word}
+
+    /* competitor cards: 2-up on phone instead of cramped auto-fill */
+    .comp-grid{grid-template-columns:1fr 1fr;gap:11px}
+    .comp{padding:15px}
+    .comp .name{font-size:.95rem}
+    .comp .meta{font-size:.76rem}
+
+    .tier{padding:22px 18px}
+    .kit-card{padding:24px 20px}
+    .price-tag{font-size:2.2rem}
+
+    .plan{padding:26px 22px}
+    .plan.feat::before{right:18px}
+
+    .final{padding:48px 22px;border-radius:20px}
+
+    .foot-in{flex-direction:column;align-items:flex-start;text-align:right}
+    .foot-in .mono{font-size:.78rem;word-break:break-word}
+  }
+
+  @media(max-width:380px){
+    .comp-grid{grid-template-columns:1fr}
+    h1{font-size:2.1rem}
+    .hero-cta{flex-direction:column}
+    .btn{width:100%}
+  }
+
+  /* respect reduced-motion on mobile & desktop */
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .chip{animation:none}
+    .dot,.blip{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="brand"><span class="dot"></span>Vibe&nbsp;Coding</div>
+    <div class="nav-links">
+      <a href="#gap">הבידול</a>
+      <a href="#tiers">מסלולי גיל</a>
+      <a href="#kit">הערכה</a>
+      <a href="#pricing">מחירים</a>
+      <a href="#road">איך מתחילים</a>
+    </div>
+    <a href="#contact" class="nav-cta">דברו איתנו ←</a>
+  </div>
+</nav>
+
+<header>
+  <svg class="chip" viewBox="0 0 200 200" fill="none">
+    <rect x="55" y="55" width="90" height="90" rx="12" stroke="#36e6ff" stroke-width="2" fill="#0c0e1a"/>
+    <rect x="72" y="72" width="56" height="56" rx="6" stroke="#c6ff3a" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="9" fill="#c6ff3a"/>
+    <g stroke="#36e6ff" stroke-width="2">
+      <path d="M75 55V30M100 55V25M125 55V30"/><path d="M75 145v25M100 145v25M125 145v25"/>
+      <path d="M55 75H30M55 100H25M55 125H30"/><path d="M145 75h25M145 100h25M145 125h25"/>
+    </g>
+    <g fill="#ff4d8d"><circle cx="75" cy="28" r="3"/><circle cx="100" cy="23" r="3"/><circle cx="125" cy="28" r="3"/><circle cx="28" cy="100" r="3"/><circle cx="172" cy="100" r="3"/></g>
+  </svg>
+
+  <div class="wrap">
+    <span class="tagline reveal"><span class="blip"></span>הסדנה הראשונה בישראל שבה הילדים מתכנתים אייגנט AI אמיתי</span>
+    <h1 class="reveal">לא עוד רובוט שזז.<br><span class="hl">רובוט שחושב.</span></h1>
+    <p class="lead reveal">סדנאות שבהן תלמידים מכיתה א' ועד י"ב בונים רובוט אמיתי — וכותבים את הקוד שמחבר אותו ל-<b>Claude ו-GPT</b>. אותו רובוט, אותה ערכה, מורכבות שגדלה עם הגיל. מבלוקים פשוטים ועד אייגנט מלא עם מסד נתונים.</p>
+    <div class="hero-cta reveal">
+      <a href="#contact" class="btn btn-primary">להזמין סדנת פיילוט</a>
+      <a href="#tiers" class="btn btn-ghost">לראות את מסלולי הגיל</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat reveal"><div class="num">~₪90</div><div class="lbl">עלות ערכת ליבה לתלמיד — רב־שימושית לכל השנים</div></div>
+      <div class="stat reveal"><div class="num">א׳–י״ב</div><div class="lbl">מסלול אחד שמתקדם עם הילד לאורך כל בית הספר</div></div>
+      <div class="stat reveal"><div class="num">₪0.17</div><div class="lbl">עלות ה-AI לתלמיד לשיעור — כן, זה כל כך זול</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- GAP -->
+<section id="gap">
+  <div class="wrap">
+    <div class="gap-box reveal">
+      <div class="eyebrow">// הפער בשוק</div>
+      <h3>כולם מלמדים רובוטיקה. אף אחד לא מלמד אייגנטים.</h3>
+      <p>מהנדסים צעירים, Robotix, FIRST/LEGO, מדעטק, סייבוט — כולם מצוינים, וכולם נעצרים באותו מקום: תכנות בלוקים על LEGO או ארדואינו. <b style="color:var(--ink)">אף ספק ישראלי לא מלמד תלמידים לכתוב קוד שקורא ל-API אמיתי של Claude או GPT מתוך הבקר.</b> זה בדיוק החלון של Vibe Coding — ועם סיום המכירה של LEGO SPIKE ביוני 2026, החלון פתוח עכשיו.</p>
+      <p class="mono" style="margin-top:16px">&gt; competitor.ai === "marketing"  //  vibe_coding.ai === real_LLM_agent()</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITORS -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">// מפת השוק 2026</div>
+    <h2 class="reveal">מי כבר משחק בזירה</h2>
+    <p class="sec-lead reveal">סקירת המתחרים המרכזיים בישראל — והיכן בדיוק נגמר ה"AI" שלהם.</p>
+    <div class="comp-grid">
+      <div class="comp reveal"><div class="name">מהנדסים צעירים</div><div class="meta">LEGO + Algobrix · גיל 4–15 · מודל זיכיון</div><span class="tag-no">אין LLM</span></div>
+      <div class="comp reveal"><div class="name">Robotix</div><div class="meta">LEGO/ארדואינו · א'–י"ב · סדנאות בית ספר</div><span class="tag-no">בלוקים בלבד</span></div>
+      <div class="comp reveal"><div class="name">FIRST / LEGO SPIKE</div><div class="meta">SPIKE Prime · סיום מכירה 6/2026</div><span class="tag-mid">ערכת CS&AI חדשה</span></div>
+      <div class="comp reveal"><div class="name">מדעטק רובו-לאב</div><div class="meta">ארדואינו + תלת־ממד · ד'–ו' · ₪120/מפגש</div><span class="tag-no">אין LLM</span></div>
+      <div class="comp reveal"><div class="name">סייבוט</div><div class="meta">Python + OpenCV · ד'–י"ב</div><span class="tag-mid">ML מקומי, לא אייגנט</span></div>
+      <div class="comp reveal"><div class="name">אראגון</div><div class="meta">בית חכם + שליטה קולית · א'–י"ב</div><span class="tag-no">AI שיווקי</span></div>
+      <div class="comp reveal"><div class="name">Golanix / CyberBot</div><div class="meta">ערכה קניינית · א'–ו' · התלמיד מחזיק</div><span class="tag-no">אין LLM</span></div>
+      <div class="comp reveal" style="border-color:var(--lime);background:linear-gradient(160deg,rgba(198,255,58,.08),var(--panel))"><div class="name">Vibe Coding</div><div class="meta">ESP32 + אייגנט אמיתי + SQL · א'–י"ב</div><span class="tag-no" style="color:var(--lime);border-color:var(--lime)">★ LLM אמיתי</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIERS -->
+<section id="tiers">
+  <div class="wrap">
+    <div class="eyebrow reveal">// מסלול אחד, ארבע רמות</div>
+    <h2 class="reveal">אותו רובוט. שכל שגדל עם הילד.</h2>
+    <p class="sec-lead reveal">הקסם הפדגוגי: בן 7 גורר בלוקים כדי שהרובוט "יראה ויספר", בן 17 כותב לולאת אייגנט מלאה עם מסד נתונים. אותה חומרה בדיוק.</p>
+    <div class="tiers">
+      <div class="tier reveal"><div class="bar"></div><div class="grade">א׳–ג׳</div><div class="age">גיל 6–9</div><span class="layer">PictoBlox · בלוקים</span><ul><li>ה-AI כ"אורקל" קסום</li><li>"שאל את ChatGPT והרובוט יענה"</li><li>חיישנים ולדים בסיסיים</li><li>היכרות ראשונה עם חשיבה אלגוריתמית</li></ul></div>
+      <div class="tier reveal"><div class="bar"></div><div class="grade">ד׳–ו׳</div><div class="age">גיל 9–12</div><span class="layer">mBlock · בלוקים+קוד</span><ul><li>אוטומציה מותנית</li><li>בלוקי בקשת HTTP ראשונים</li><li>תבניות פרומפט פשוטות</li><li>לוח מחוונים לחיישנים</li></ul></div>
+      <div class="tier reveal"><div class="bar"></div><div class="grade">ז׳–ט׳</div><div class="age">גיל 12–15</div><span class="layer">MicroPython · API</span><ul><li>קוד אמיתי: urequests.post()</li><li>קריאה ל-LLM דרך proxy</li><li>ניתוח JSON ועיצוב פרומפטים</li><li>רישום ל-SQLite</li></ul></div>
+      <div class="tier reveal"><div class="bar"></div><div class="grade">י׳–י״ב</div><div class="age">גיל 15–18</div><span class="layer">Python · Agent+SQL</span><ul><li>לולאת אייגנט עם שימוש בכלים</li><li>ראייה מולטימודלית (ESP32-CAM)</li><li>ארכיטקטורת SQL מלאה</li><li>רמת פרויקט בגרות</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- KIT -->
+<section id="kit">
+  <div class="wrap">
+    <div class="eyebrow reveal">// ערכת הליבה</div>
+    <h2 class="reveal">מינימלי. זול. רב־שימושי.</h2>
+    <p class="sec-lead reveal">לב הערכה הוא לוח ESP32 אחד — עם Wi-Fi ו-Bluetooth מובנים, בדיוק מה שצריך כדי לקרוא ל-AI בענן. אותה ערכה משרתת את התלמיד מכיתה א' ועד י"ב.</p>
+    <div class="kit-flex">
+      <div class="kit-card reveal">
+        <h3>מה יש בקופסה</h3>
+        <div class="chips">
+          <span>ESP32-WROOM</span><span>מטריצת ניסויים</span><span>HC-SR04 אולטרסוני</span><span>סרבו SG90</span><span>מנוע DC + L298N</span><span>LDR + לדים</span><span>טרנזיסטור · קבל · סליל</span><span>נגד משתנה</span><span>מסך LCD</span><span>פאנל סולרי</span><span>זמזם · ג'ויסטיק</span><span>סוללות</span>
+        </div>
+        <div style="border-top:1px solid var(--panel-line);padding-top:18px;margin-top:6px">
+          <div style="color:var(--cyan);font-family:var(--mono);font-size:.82rem;margin-bottom:10px">+ שדרוג "AI&nbsp;PRO" לכיתות ז'–י"ב</div>
+          <div class="chips" style="margin:0">
+            <span>ESP32-CAM (ראייה)</span><span>מיקרופון INMP441</span><span>רמקול I2S (קול)</span><span>MPU6050</span>
+          </div>
+        </div>
+      </div>
+      <div class="kit-card reveal" style="display:flex;flex-direction:column;justify-content:center">
+        <div class="price-tag">₪70–95</div>
+        <div class="price-sub">ערכת ליבה לתלמיד · קנייה סיטונאית · רב־שימושית לכל השנים</div>
+        <div style="margin-top:26px">
+          <div class="api-row"><span>GPT-4o-mini · קריאה טיפוסית</span><span class="v">‎~$0.0001</span></div>
+          <div class="api-row"><span>500 קריאות לתלמיד לשיעור</span><span class="v">‎~₪0.17</span></div>
+          <div class="api-row"><span>שדרוג AI Pro (מצלמה+קול)</span><span class="v">‎+~₪40</span></div>
+        </div>
+        <p style="font-size:.82rem;color:var(--ink-faint);margin-top:18px;font-weight:300">המפתחות חיים תמיד ב-proxy בצד שרת — לא בקושחת התלמיד. מכסות טוקנים לכל ילד ותקרה יומית.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="eyebrow reveal">// תמחור</div>
+    <h2 class="reveal">שני ערוצים. מחיר שמנצח את השוק.</h2>
+    <p class="sec-lead reveal">חוג פרטי במחיר השוק המוכח, או חבילה מוסדית לבית ספר דרך תקציבי גפ"ן, קרב ומפעל הפיס.</p>
+    <div class="plans">
+      <div class="plan reveal">
+        <div class="pname">חוג בסיס</div>
+        <div class="pdesc">אחר־הצהריים · מפגש שבועי 60–90 דק'</div>
+        <div class="pprice">₪200<small> /חודש</small></div>
+        <ul><li>8 מפגשים · ערכת ליבה</li><li>בלוקים → MicroPython</li><li>חותך מתחת למדעטק</li><li>הילד מחזיק בערכה</li></ul>
+      </div>
+      <div class="plan feat reveal">
+        <div class="pname">מסלול AI Pro</div>
+        <div class="pdesc">ESP32-CAM · קול · ראייה ממוחשבת</div>
+        <div class="pprice">₪280<small> /חודש</small></div>
+        <ul><li>כל מה שבבסיס +</li><li>מצלמה + מיקרופון + רמקול</li><li>אייגנט מולטימודלי אמיתי</li><li>פרויקט גמר להצגה</li></ul>
+      </div>
+      <div class="plan reveal">
+        <div class="pname">חבילת בית ספר</div>
+        <div class="pdesc">כיתה של 30 · מימון גפ"ן / קרב / פיס</div>
+        <div class="pprice">~₪19,300<small> /כיתה</small></div>
+        <ul><li>30 ערכות + 8 מפגשים</li><li>מתאים למעטפת ₪11,500/תלמיד</li><li>הדרכת צוות מורים</li><li>חדשני וזול מ"סטים" רובוטיקה</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="road">
+  <div class="wrap">
+    <div class="eyebrow reveal">// איך מתחילים</div>
+    <h2 class="reveal">מדמו ועד תכנית ארצית</h2>
+    <p class="sec-lead reveal">מסלול מדורג שמתחיל בפיילוט אחד ומגיע עד פלטפורמת SaaS שבתי ספר מנויים אליה.</p>
+    <div class="road">
+      <div class="step reveal"><div class="when">שלב 0 · 60 יום</div><h4>דמו + פיילוט חינמי</h4><p>רכב רובוט קולי שמדבר עברית דרך Claude, סרטון 90 שניות, ופיילוט של 4 מפגשים בבית ספר מקומי. אוספים המלצות הורים.</p></div>
+      <div class="step reveal"><div class="when">שלב 1 · חודשים 2–6</div><h4>מכירה ישירה B2C ו-B2B</h4><p>השקת המותג, חוגים פרטיים ב-₪200–280/חודש, וחבילות לבתי ספר ב-~₪19,300 לכיתה.</p></div>
+      <div class="step reveal"><div class="when">שלב 2 · חודשים 4–12</div><h4>ערוצים מוסדיים</h4><p>הגשה לגפ"ן (מסלול ירוק), לתכנית קרב כספק ארצי, ולמעבדות תפוח פיס. שיתוף פעולה עם המרכז לחינוך סייבר כמזין למגשימים.</p></div>
+      <div class="step reveal"><div class="when">שלב 3 · שנה 2</div><h4>להגדיל לפלטפורמה</h4><p>צוות מדריכים, ו-backend של אייגנט+SQL כ-SaaS במנוי ₪40–80/תלמיד/שנה. ה-IP הופך לחפיר מול ערכת ה-CS&AI החדשה של LEGO.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="contact">
+  <div class="wrap">
+    <div class="final reveal">
+      <div class="eyebrow" style="justify-content:center">// בואו נבנה משהו שחושב</div>
+      <h2>מוכנים להביא אייגנטים לכיתה?</h2>
+      <p>נשמח להרכיב לכם סדנת פיילוט מותאמת לשכבת הגיל ולתקציב של בית הספר שלכם.</p>
+      <div class="hero-cta" style="justify-content:center">
+        <a href="tel:0545425189" class="btn btn-primary">054-542-5189</a>
+        <a href="#tiers" class="btn btn-ghost">חזרה למסלולים</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div class="brand"><span class="dot"></span>Vibe Coding</div>
+    <div class="mono">// AI agents · robotics · code — for every grade</div>
+    <div>© 2026 · נבנה באהבה ובסיליקון</div>
+  </div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver((es)=>{
+    es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),(i%6)*70);io.unobserve(e.target)}})
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
